@@ -1,0 +1,8 @@
+Selected toolchain: CROSS_COMPILE=<native>
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+rm -f *.o hello libmessage.so
+gcc -Wall -Wextra -O2 -fPIC -c message.c -o message.o
+gcc -shared message.o -o libmessage.so
+gcc -Wall -Wextra -O2 -c main.c -o main.o
+gcc main.o -L. -Wl,-rpath,'$ORIGIN' -lmessage -o hello
+Build exit status: 0
